@@ -8,6 +8,10 @@
     "start": "node server.mjs",
     "syntax": "node --check server.mjs && node --check domains.mjs && node --check hub.mjs && node --check store.mjs && node --check connection-info.mjs && node --check qr.mjs && node --check backup.mjs && node --check transfer.mjs && node --check make-transfer.mjs && node --check routes-upload.mjs && node --check routes-dm.mjs && node --check range.mjs && node --check ui-utils.mjs && node --check ui-help.mjs && node --check app.js && node --check sw.js",
     "test": "node --test connection.test.mjs store.test.mjs hub.test.mjs domains.test.mjs server.test.mjs qr.test.mjs backup.test.mjs transfer.test.mjs",
-    "check": "npm run syntax && npm test"
+    "check": "npm run syntax && npm test",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
   }
 }
