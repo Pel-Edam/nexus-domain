@@ -3,6 +3,7 @@ name: CI
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 jobs:
   check:
@@ -18,9 +19,25 @@ jobs:
       - run: npm run check
       - name: Smoke test
         run: |
-          node server.mjs &
+          node server.mjs > /tmp/nexus.log 2>&1 &
           SERVER_PID=$!
-          sleep 2
-          curl -fsS http://127.0.0.1:8642/api/health
+          READY=0
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8642/api/health > /tmp/health.json 2>/dev/null; then
+              READY=1
+              break
+            fi
+            sleep 1
+          done
+          if [ "$READY" != "1" ]; then
+            echo "Server did not become ready"
+            cat /tmp/nexus.log
+            kill $SERVER_PID 2>/dev/null || true
+            wait $SERVER_PID 2>/dev/null || true
+            exit 1
+          fi
+          grep -q '"ok":true' /tmp/health.json
           curl -fsS http://127.0.0.1:8642/ >/dev/null
           kill $SERVER_PID
+          wait $SERVER_PID || true
+          echo "Smoke test passed"
