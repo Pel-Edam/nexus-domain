@@ -1,5 +1,7 @@
 # Local Netlify folder
 .netlify
+# Installed packages
+node_modules/
 # Signs this computer's sessions; created on first join, never shared
 session.key
 last-backup.txt
@@ -19,3 +21,8 @@ Updates Site/dist/downloads
 certs/
 # Active guest links
 guest-links.json
+
+# End-to-end test data and results
+.e2e-data/
+playwright-report/
+test-results/
