@@ -6,7 +6,7 @@ Shared files, notes and messages over your own network. No internet, no accounts
 
 ```bash
 git clone <repo-url>
-cd "Nexus Domain - Transfer 1.8"
+cd nexus-domain
 ```
 
 ## Run
