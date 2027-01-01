@@ -41,3 +41,10 @@ jobs:
           kill $SERVER_PID
           wait $SERVER_PID || true
           echo "Smoke test passed"
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image
+        run: docker build -t nexus-domain .
