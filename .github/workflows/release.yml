@@ -5,6 +5,11 @@ on:
     tags:
       - "v*"
   workflow_dispatch:
+    inputs:
+      tag_name:
+        description: "Tag name for the release"
+        required: false
+        default: ""
 
 jobs:
   release:
@@ -23,4 +28,6 @@ jobs:
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ github.event.inputs.tag_name || format('manual-{0}', github.run_number) }}
+          target_commitish: ${{ github.sha }}
           generate_release_notes: true
