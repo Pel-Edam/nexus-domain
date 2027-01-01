@@ -1,5 +1,7 @@
 # Nexus Domain
 
+![CI](https://github.com/Pel-Edam/nexus-domain/actions/workflows/ci.yml/badge.svg)
+
 Shared files, notes and messages over your own network. No internet, no accounts.
 
 ## Clone

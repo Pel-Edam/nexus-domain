@@ -16,3 +16,11 @@ jobs:
         with:
           node-version: 20
       - run: npm run check
+      - name: Smoke test
+        run: |
+          node server.mjs &
+          SERVER_PID=$!
+          sleep 2
+          curl -fsS http://127.0.0.1:8642/api/health
+          curl -fsS http://127.0.0.1:8642/ >/dev/null
+          kill $SERVER_PID
