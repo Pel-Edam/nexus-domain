@@ -2,7 +2,7 @@ FROM node:20-alpine
 
 WORKDIR /app
 
-COPY Nexus\ Domain\ -\ Transfer /app
+COPY ["Nexus Domain - Transfer", "/app"]
 
 EXPOSE 8642
 
