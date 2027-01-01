@@ -1,0 +1,37 @@
+RUN NEXUS DOMAIN ON A MAC
+
+1. Install Node.js once (if it is not already there).
+   Open https://nodejs.org and download the LTS installer.
+   Pick Apple Silicon for Macs from 2020 onwards, Intel for older ones.
+   Double-click the installer and press Continue through every screen.
+
+2. Open this folder in Finder.
+
+3. Double-click "Open Nexus Domain.command".
+   macOS may say it cannot open the file because it is from an unidentified
+   developer. If that happens, right-click the file, choose Open, then press
+   Open again. This is needed only the first time.
+
+   If double-clicking does nothing at all, the file may have lost its run
+   permission (this can happen after unzipping on Windows). Open Terminal,
+   type "chmod +x " (with a trailing space), drag the file into the window,
+   press Return, then double-click it again.
+
+4. A Terminal window opens and prints the address (for example
+   http://192.168.1.42:8642). Your browser also opens by itself.
+   Keep that Terminal window open while you share. Closing it stops sharing,
+   but it never touches your files.
+
+5. Other computers need nothing. They open the address in their own browser.
+
+If the launcher says Node.js is missing, install it from https://nodejs.org
+as in step 1, then open the launcher again. The launcher also looks in the
+usual Mac install locations (Homebrew, MacPorts, nvm), so a manual PATH
+change is not needed.
+
+If port 8642 is busy, Nexus Domain moves to 8643 by itself and says so in
+the window. To pin a port, open "Open Nexus Domain.command" in TextEdit and
+remove the # before "export NEXUS_DOMAIN_PORT=8642", then change the number.
+
+Your files live in the "Domains" folder beside the program. Copy that folder
+to back them up.

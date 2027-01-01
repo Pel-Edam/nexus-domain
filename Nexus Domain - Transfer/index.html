@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nexus Domain - shared files over your own network</title>
+<link rel="stylesheet" href="/style.css" />
+<link rel="icon" href="/favicon.svg" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="apple-touch-icon" href="/icon.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="theme-color" content="#0e1116" />
+</head>
+<body>
+
+<div id="gate" class="gate hidden">
+  <section id="welcome" class="gate-card welcome hidden" aria-labelledby="welcome-title">
+    <h1 id="welcome-title">Nexus Domain</h1>
+    <p class="muted lead">Files, notes and messages shared over your own network. No internet, no accounts, nothing leaves this room.</p>
+    <div class="welcome-cols">
+      <div class="welcome-col">
+        <strong>This computer hosts</strong>
+        <p>Keep the black window open. Everything you share lives in this folder, and other computers reach it through the address that window shows.</p>
+      </div>
+      <div class="welcome-col">
+        <strong>You are joining from another computer</strong>
+        <p>Open the address from the black window in this browser, then enter your name and the access code. The browser remembers both.</p>
+      </div>
+    </div>
+    <button id="welcome-go" class="primary" type="button">Get started</button>
+  </section>
+  <form id="gate-form" class="gate-card hidden">
+    <h1>Nexus Domain</h1>
+    <p class="muted lead">Your name is shown on every file you send or change, so everyone knows who did what.</p>
+    <label>Your name
+      <input id="gate-name" autocomplete="name" placeholder="What people call you" />
+    </label>
+    <label>Access code
+      <input id="gate-code" inputmode="numeric" autocomplete="off" placeholder="code from the black window" />
+    </label>
+    <details class="more">
+      <summary>Name this computer</summary>
+      <input id="gate-pc" aria-label="Name this computer" placeholder="e.g. Studio tower" />
+    </details>
+    <button class="primary" type="submit">Join the domain</button>
+    <p id="gate-error" class="error" role="status"></p>
+    <button id="gate-check" class="ghost" type="button">Check connection</button>
+    <p id="gate-check-result" class="muted" role="status">This checks only the main computer, not the internet.</p>
+  </form>
+</div>
+
+<div id="app" class="app hidden">
+  <aside id="side" class="side">
+    <div class="brand">
+      <span class="mark"><svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true" focusable="false"><g stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M18 14V50"/><path d="M18 14L46 50"/><path d="M46 14V50"/></g><g fill="currentColor"><circle cx="18" cy="14" r="4.6"/><circle cx="46" cy="14" r="4.6"/><circle cx="18" cy="50" r="4.6"/><circle cx="46" cy="50" r="4.6"/></g></svg></span>
+      <div>
+        <strong>Nexus Domain</strong>
+        <span id="status" class="status" role="button" tabindex="0" aria-label="Connection details" title="What this page knows about its connection"><i class="dot off"></i><em>Connecting...</em></span>
+      </div>
+    </div>
+
+    <div class="domain-bar">
+      <span class="muted">Domain</span>
+      <b id="domain-name">...</b>
+      <span id="domain-runner" class="tag"></span>
+      <button id="btn-domains" class="ghost tiny">Switch or make one</button>
+    </div>
+
+    <div class="panel">
+      <h2>Rooms</h2>
+      <ul id="room-list" class="rooms"></ul>
+      <div class="panel-actions">
+        <button id="btn-room-new" class="ghost">New room</button>
+        <button id="btn-room-close" class="ghost hidden">Close this room</button>
+        <button id="btn-room-retire" class="ghost hidden">Retire this room</button>
+      </div>
+    </div>
+
+    <nav id="nav" class="nav"></nav>
+
+    <div class="panel">
+      <h2>People</h2>
+      <ul id="people-list" class="people"></ul>
+    </div>
+
+    <div class="panel">
+      <h2>Computers</h2>
+      <ul id="peer-list" class="peers"></ul>
+    </div>
+
+    <div class="panel">
+      <h2>Recent activity</h2>
+      <ol id="activity-list" class="activity"></ol>
+    </div>
+
+    <div class="side-foot">
+      <button id="btn-who" class="ghost">I am: <b id="who-name">...</b></button>
+      <button id="btn-help" class="ghost">How to connect other computers</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="top" id="room-top">
+      <button id="btn-menu" class="ghost nav-toggle" type="button" aria-expanded="false" aria-controls="side">Menu</button>
+      <div class="room-head">
+        <h1 id="room-title">Shared</h1>
+        <span id="room-kind" class="tag"></span>
+      </div>
+      <div class="search-wrap">
+        <input id="search" aria-label="Search this room" placeholder="Search this room" />
+      </div>
+      <div class="top-actions">
+        <button id="btn-room-zip" class="ghost" type="button" title="Download every current file in this room as one zip">Download room</button>
+        <button id="btn-note" class="ghost">New note</button>
+        <button id="btn-upload" class="primary">Send files</button>
+        <input id="file-input" type="file" multiple hidden />
+      </div>
+    </header>
+
+    <section id="view-rooms" class="view hidden">
+      <div class="pick-head">
+        <h2>No room is open on this computer</h2>
+        <p class="muted">Pick one to work in. Closing a room only shuts it on your screen - the files, the history and everyone else's windows stay exactly as they are.</p>
+      </div>
+      <div id="room-picks" class="picks"></div>
+      <button id="btn-pick-new" class="ghost">Make a new room</button>
+    </section>
+
+    <section id="view-files" class="view">
+      <div class="search-bar hidden">
+        <input id="global-search" type="search" placeholder="Search files and messages across all rooms" />
+        <div id="search-results" class="search-results hidden"></div>
+      </div>
+      <div id="drop" class="drop">
+        <div class="drop-inner">
+          <strong>Drop documents, spreadsheets or presentations here</strong>
+          <span class="muted">They are filed automatically and every connected computer sees them in a second. Dropping back a file you changed in Word or Excel updates that same file - nothing goes online.</span>
+        </div>
+      </div>
+      <div id="cleared-bar" class="cleared-bar hidden" role="status"></div>
+      <div id="uploads" class="uploads"></div>
+      <div id="files" class="files"></div>
+      <p id="empty" class="muted center hidden">Nothing in this room yet. Send a file, or make a note.<br />To bring people in, press <strong>Invite</strong> in the menu - it shows the address, the access code and a picture to scan.</p>
+    </section>
+
+    <section id="view-messages" class="view hidden">
+      <div id="dm-bar" class="dm-bar hidden"></div>
+      <div id="msg-notices" class="notices hidden"></div>
+      <ol id="msg-list" class="msg-list"></ol>
+      <div id="dm-uploads" class="uploads"></div>
+      <form id="msg-form" class="msg-form">
+        <div class="msg-mode">
+          <button type="button" id="msg-mode-chat" class="mode active">Chat</button>
+          <button type="button" id="msg-mode-announce" class="mode hidden">Announce</button>
+          <button type="button" id="msg-mode-dm" class="mode hidden">Direct</button>
+          <button type="button" id="msg-file" class="mode hidden">Send a file</button>
+          <input type="file" id="dm-file-input" multiple hidden />
+          <span id="msg-hint" class="muted"></span>
+        </div>
+        <div class="msg-write">
+          <textarea id="msg-input" rows="2" maxlength="600" placeholder="Write to everyone in this room..."></textarea>
+          <button id="msg-send" class="primary" type="submit">Send</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="view-updates" class="view hidden">
+      <div class="updates">
+        <h1>Updates</h1>
+        <p class="muted">Every pack on this list was read off this computer's own disk. Nothing on this page goes near the internet.</p>
+        <p id="updates-you" class="you-are"></p>
+        <div id="updates-list" class="packs"></div>
+        <p id="updates-empty" class="muted hidden"></p>
+        <div class="cards">
+          <div class="card">
+            <h2>Putting a pack on another computer</h2>
+            <p class="muted">Press <strong>Take this pack</strong> beside the version you want. It downloads as a normal zip file. Unzip it over that computer's own Nexus Domain folder and its rooms, names and history stay exactly where they are - a pack carries the program only. On Windows you can also drop the zip beside <strong>Update from pack.cmd</strong> in that folder and double-click it - it waits for the black window to close and does the replacing for you.</p>
+            <p class="muted">A computer that has never run Nexus Domain wants the <strong>first-time pack</strong>, which carries Node.js inside it. That is the big one.</p>
+          </div>
+          <div class="card">
+            <h2>Making a new pack</h2>
+            <p class="muted">On the main computer, double-click <strong>Publish update.cmd</strong> beside "Open Nexus Domain". It asks for a version number and one line about what changed, then puts the pack in the <strong>Updates</strong> folder - which is this list.</p>
+            <p class="muted" id="updates-maker">Your rooms are never inside a pack. The program reads the <strong>Domains</strong> folder and does not copy it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-help" class="view hidden">
+      <div class="help">
+        <h1>Connecting your computers</h1>
+        <p class="muted">Nexus Domain runs entirely on your own network. No internet, no account, no cloud.</p>
+        <ol class="steps">
+          <li><strong>On the main computer</strong>, keep the black window open. The address below is what everyone uses.</li>
+          <li><strong>On each other computer</strong>, open any browser (Edge, Chrome, Firefox) and type that address.</li>
+          <li>Give your <strong>name</strong> and the <strong>access code</strong> once. The browser remembers both.</li>
+          <li>On the host, allow Nexus Domain through the firewall for the network profile in use. Keep shared school Wi-Fi <em>Public</em>; browser-only computers do not need to change profiles.</li>
+          <li>Send files, or drag them onto the page. Every connected browser updates by itself.</li>
+        </ol>
+        <div class="card">
+          <h2>Guide with pictures</h2>
+          <p class="muted">See every step as a picture. It opens in a new tab, so this page stays where it is.</p>
+          <a id="help-picture-guide" class="btn ghost" href="/guide" target="_blank" rel="noopener">Open the picture guide</a>
+        </div>
+        <div class="card">
+          <h2>This browser's connection</h2>
+          <p id="help-live" role="status">Connecting to live updates...</p>
+          <p id="help-version" class="small" role="status"></p>
+          <div class="btn-row">
+            <button id="help-check" class="ghost">Check connection</button>
+            <button id="help-reconnect" class="ghost">Reconnect now</button>
+            <button id="btn-beep" class="ghost" type="button">Message sound: On</button>
+          </div>
+          <p id="help-check-result" class="muted" role="status">Checks this browser's route to the host only, not the internet or other devices. No access code is needed for the check.</p>
+          <p class="small">Reconnecting does not reload this page or clear your draft. A successful check does not mean a message or file was saved; wait for its own confirmation.</p>
+          <p class="small">The dot beside the name is your sync badge, like OneDrive's. <strong>Up to date</strong> means this page matches the main computer. <strong>Updating...</strong> means a change from another computer is landing right now. <strong>Offline</strong> means you are seeing the last copy until the line comes back. When somebody else changes a file, its card glows blue and reads <strong>just updated</strong>, so you can see what moved without hunting for it.</p>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <h2>Address for other computers</h2>
+            <p id="help-address" class="big">detecting...</p>
+            <button id="btn-copy-address" class="ghost">Copy address</button>
+            <figure id="help-qr-wrap" class="qr hidden">
+              <img id="help-qr" alt="QR code of this address" width="180" height="180" />
+              <figcaption class="small">Scan this with a phone camera to open the address - the number it stands for is the one above.</figcaption>
+            </figure>
+            <p id="help-alt" class="small hidden"></p>
+            <div id="help-name-wrap" class="hidden">
+              <p class="small">Or use this computer's <strong>name</strong> - it stays the same even when the Wi-Fi hands out a new number:</p>
+              <p id="help-name" class="big">detecting...</p>
+              <button id="btn-copy-name" class="ghost">Copy name address</button>
+              <p class="small">Windows computers on the same Wi-Fi can usually find each other by name with no internet. <strong>Try it once:</strong> on another computer, type the name address above into the browser. If this page opens, share the name from then on - it keeps working after the number changes, so you never have to pass a new address around again.</p>
+              <p class="small">If it will not open, this Wi-Fi is blocking name lookup. Keep using the number above, or ask whoever runs the network to give this computer a <strong>fixed number</strong> that never changes.</p>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Access code</h2>
+            <p id="help-code" class="big">----</p>
+            <span class="muted">Only people with this code can reach the domain.</span>
+          </div>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <h2>Rooms</h2>
+            <p class="muted">A <strong>permanent</strong> room keeps its files and history until you retire it - use one per long project. A room set to <strong>clear when closed</strong> is a scratch space: it starts empty the next time the main computer starts Nexus Domain. What it held is not erased - it moves to the <em>Cleared scratch</em> folder inside this domain's folder (the last three times for each room), and anyone in the room can press <strong>Bring them back</strong>. Retired rooms move to the <em>Retired rooms</em> folder inside this domain's own folder, they are never deleted outright.</p>
+            <p class="muted"><strong>Close this room</strong> shuts the room on your own screen only, and puts you back at the room list so you can open another. Nothing moves and nobody else is disturbed. <strong>Retire this room</strong> is the different, lasting action - it files the whole room away.</p>
+          </div>
+          <div class="card">
+            <h2>Names</h2>
+            <p class="muted">Your name travels with every change: file cards, history lists and the activity feed all show who did it, and from which computer. Press <em>I am: ...</em> in the sidebar to switch to another person using the same machine.</p>
+          </div>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <h2>Domains</h2>
+            <p class="muted">One computer can hold several domains at once - the studio, the family, a client - and the <strong>access code decides which one you enter</strong>. Each keeps its own rooms, its own people and its own files; nobody in one domain ever sees another. The address stays the same for all of them. Press <strong>Switch or make one</strong> beside the domain name in the sidebar.</p>
+            <p class="muted">Whoever made a domain runs it: only they can rename it, change its code or close it. A closed domain moves to the <em>Retired domains</em> folder with everything inside it.</p>
+          </div>
+          <div class="card">
+            <h2>Direct messages</h2>
+            <p class="muted">Press <strong>Message</strong> beside anybody in the People list to say something to that one person. It never appears in the room's messages or its activity list, and only the two of you can read it - not even the person running the room. If you delete your own note, the words go for both of you.</p>
+            <p class="muted">Press <strong>Send a file</strong> under a direct message to pass a file to that one person alone. Only the two of you can send or download it - not the room, not the person running the domain. <strong>Take back</strong> on a file you sent removes it completely for both of you, with nothing left on this computer; anyone who already downloaded it keeps their own copy.</p>
+          </div>
+          <div class="card">
+            <h2>Taking a message back</h2>
+            <p class="muted">Press <strong>Delete</strong> on something you said. The line stays, marked <em>deleted</em>, so the conversation does not quietly change under people - but the words come out of the list. Whoever runs that room can read the room's deleted lines back; deleted direct notes are not filed anywhere.</p>
+          </div>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <h2>Where files live</h2>
+            <p class="muted">Inside the <strong>Domains</strong> folder beside this program - one folder per domain, each holding its own <strong>Rooms</strong>, one per room, with its own Library and saved copies. Copy that folder onto a USB drive or disk for a backup. Closed domains wait in <strong>Retired domains</strong> beside it, and the update packs that <strong>Updates</strong> lists are in <strong>Updates</strong> - neither of those holds anything you have made.</p>
+            <div id="backup-wrap" class="hidden">
+              <button id="btn-backup" class="ghost">Back up everything now</button>
+              <button id="btn-backup-copy" class="ghost">Copy latest backup off-site</button>
+              <button id="btn-update-check" class="ghost">Check for updates</button>
+              <p id="backup-note" class="small"></p>
+              <div id="backup-list-wrap" class="hidden">
+                <p class="small muted">Stored backups on this computer:</p>
+                <ul id="backup-list" class="small"></ul>
+                <div class="row">
+                  <select id="restore-select" class="small"></select>
+                  <button id="btn-restore-backup" class="ghost small">Restore selected backup</button>
+                </div>
+                <p id="restore-note" class="small muted"></p>
+              </div>
+            </div>
+          </div>
+          <div class="card hidden" id="trash-card">
+            <h2>Recently removed files</h2>
+            <p class="muted">A file you delete waits here for two weeks with its last saved copy, so a mistake is not the end of the story. <strong>Bring back</strong> returns it to its room. After two weeks it goes for good, along with its older saved copies.</p>
+            <div id="trash-list" class="small"></div>
+          </div>
+          <div class="card hidden" id="sessions-card">
+            <h2>Devices with the door open</h2>
+            <p class="muted">Every sign-in keeps its own key until it expires. If a device is lost, given away, or you simply want it out, press <strong>End</strong> - it must sign in again with the code from the black window.</p>
+            <div id="sessions-list" class="small"></div>
+          </div>
+          <div class="card">
+            <h2>Two people changed the same file</h2>
+            <p class="muted">Nothing is lost. The earlier copy stays in that file's <strong>History</strong>, where you can download it or bring it back.</p>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Changing a document or spreadsheet</h2>
+          <p class="muted">Press <strong>Open in Word</strong> - or Excel, PowerPoint, whichever the file is. It comes to your computer under the same name, and the panel that appears walks you through starting it in that program, saving without renaming, and sending the changed copy back. While you have it, the file shows <strong>out with you</strong>, so nobody else edits the same thing at the same time. The copy before yours stays in History. A web page is not allowed to start Word on your computer by itself, which is why the two middle steps are yours to press.</p>
+        </div>
+        <div class="card">
+          <h2>Messages and announcements</h2>
+          <p class="muted">Press <strong>Messages</strong> in the sidebar to talk to everyone in the room. Anything you write stays in the room's own <em>messages.json</em>, on the main computer - it never goes online.</p>
+          <p class="muted">The person who made the room <strong>runs</strong> it, and only they see the <strong>Announce</strong> button. An announcement is louder than a chat line: it pops up on every computer that has the page open, and it reaches computers that have the page <em>closed</em> through the desktop notifier below. A room that was made before this existed has nobody running it, so the first person to press <strong>I run this room</strong> takes charge - and can hand it to somebody else later.</p>
+        </div>
+        <div class="card">
+          <h2>Pop-ups when the page is closed</h2>
+          <p class="muted">A web page is not allowed to disturb your computer once you close it, so each computer gets its own tiny watcher instead. In <strong>Messages</strong>, press <em>Get the Windows notifier</em> (or <em>Mac</em>) and run the file it gives you: a small window opens and stays open, checking for announcements every few seconds and raising a real system pop-up for each one. Close that window and the pop-ups stop. Nothing is installed, and it stops doing anything when the main computer is off.</p>
+          <p class="muted">Windows may warn about a file from the internet the first time - choose <em>More info</em> then <em>Run anyway</em>, or right-click the file, pick <em>Properties</em> and tick <em>Unblock</em>. On a Mac, right-click the file and choose <em>Open</em>.</p>
+        </div>
+        <div class="card trouble">
+          <h2>If another computer cannot reach the page</h2>
+          <p class="muted">Keep the host awake with its black window open, and read its address fresh. Type <strong>http://</strong>, not https://. If the browser insists on HTTPS, use a site-only exception if available rather than weakening security everywhere. The connection is not encrypted; use it only with people and networks you trust.</p>
+          <p class="muted"><strong>On shared school Wi-Fi, keep the Public profile.</strong> The host's firewall must allow this program on that profile, preferably limited to the intended local computers. Ask the administrator if you cannot change it. Do not disable the firewall. Other computers using only a browser need no Private-profile switch.</p>
+          <p class="muted">The same Wi-Fi name, nearby seats, or different last parts of an IP address do not settle whether two devices can reach each other. Access points, network rules, a VPN or a device setting may differ. Compare one working device with the failing one, using the exact same address. School IT can check whether communication between those devices is allowed; this app cannot bypass their rules.</p>
+          <p class="muted">If another host address is listed above, try it. A check on the host itself proves only that the host can reach itself, not that another device can. A failed check or ping does not identify who blocked it.</p>
+        </div>
+        <div class="card">
+          <h2>Saved connection logs</h2>
+          <p class="muted">On the host, open <strong>Logs/connections.txt</strong> beside the program in Notepad and look at the newest lines. Times use UTC. Reopen it after the other person tries. Logs begin when the updated host next starts; they cannot recover earlier attempts.</p>
+          <p class="muted"><strong>tcp-open</strong> means a connection reached the app, not that someone signed in. <strong>response</strong> shows the HTTP status: 200 is a successful request, 401 needs a valid code. <strong>https-on-http-port</strong> means a secure connection was tried on the plain HTTP port. A live-update disconnect can normally appear as <strong>request-aborted</strong>.</p>
+          <p class="muted">No new entry does not prove school blocking. These files contain device addresses but not codes, messages or file contents. They stay on the host, rotate as they fill, and are excluded from updates and transfer copies. On the main computer they can also be read in the card below; other computers never see it.</p>
+        </div>
+        <div id="host-logs" class="card hidden">
+          <h2>Connection log - main computer only</h2>
+          <p class="muted">Read straight from <strong>Logs/connections.txt</strong> on this computer. Times are shown in this computer's own clock.</p>
+          <div id="host-peers" class="host-peers"></div>
+          <div class="btn-row">
+            <select id="host-log-view" aria-label="Which entries to show">
+              <option value="others">Other computers only</option>
+              <option value="problems">Problems only</option>
+              <option value="all">Everything</option>
+            </select>
+            <button id="host-log-refresh" class="ghost" type="button">Refresh</button>
+            <button id="host-log-clear" class="danger" type="button">Clear logs</button>
+          </div>
+          <p id="host-log-note" class="small" role="status"></p>
+          <div class="log-scroll"><table id="host-log-table" class="log-table"></table></div>
+        </div>
+        <div id="host-uploads" class="card hidden">
+          <h2>Half-sent files - main computer only</h2>
+          <p class="muted">A file that stopped part way waits here for a day so it can be sent again. Cancel one that nobody will finish - the pieces on disk are removed at once.</p>
+          <div id="host-uploads-list" class="small"></div>
+          <div class="btn-row">
+            <button id="host-uploads-refresh" class="ghost" type="button">Refresh</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="nav-backdrop" class="nav-backdrop hidden"></div>
+
+  <aside id="drawer" class="drawer hidden" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+      <h2 id="drawer-title">Details</h2>
+      <button id="drawer-close" class="ghost">Close</button>
+    </div>
+    <div id="drawer-body"></div>
+  </aside>
+</div>
+
+<div id="editor" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Note editor">
+  <div class="editor">
+    <div class="editor-head">
+      <input id="editor-title" class="title-input" aria-label="Note title" />
+      <span id="editor-status" class="muted" role="status">saved</span>
+      <button id="editor-close" class="ghost">Done</button>
+    </div>
+    <textarea id="editor-text" spellcheck="true" aria-label="Note text" placeholder="Start typing. This note updates on every connected computer as you save."></textarea>
+  </div>
+</div>
+
+<div id="conflict" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="conflict-title">
+  <div class="conflict">
+    <h2 id="conflict-title">Both of you changed this</h2>
+    <p class="muted">Pick what to keep. The version you throw away is still saved in the note's history.</p>
+    <div class="panes">
+      <div>
+        <h3>Yours</h3>
+        <pre id="conflict-mine"></pre>
+      </div>
+      <div>
+        <h3 id="conflict-theirs-label">Theirs</h3>
+        <pre id="conflict-theirs"></pre>
+      </div>
+    </div>
+    <div class="conflict-actions">
+      <button id="conflict-mine-btn">Keep mine</button>
+      <button id="conflict-theirs-btn">Take theirs</button>
+      <button id="conflict-both-btn" class="primary">Combine both</button>
+      <button id="conflict-cancel" class="ghost">Decide later</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <h2 id="modal-title"></h2>
+    <p id="modal-message" class="muted"></p>
+    <ol id="modal-steps" class="steps hidden"></ol>
+    <input id="modal-input" class="hidden" />
+    <div id="modal-actions" class="modal-actions"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Settings for Nexus Domain
+#
+# Copy this file to "settings.txt" in this folder and change the lines
+# you need. Everything is optional: without a settings.txt the program
+# runs on the defaults shown here. Environment variables still win.
+
+# The port to listen on - a plain number, no http://
+port = 8642
+
+# A backup of everything fills itself in at this time every day and the
+# newest copies wait in the Backups folder. Write "off" to switch it off.
+backup-daily = 03:00
+
+# How many nightly backups to keep before the oldest goes.
+backup-keep = 7
+
+# How many wrong code guesses one computer gets before it must wait.
+code-attempts = 8
+
+# Digits in new access codes: 4 at home, 6 in online mode.
+code-digits = 4
+
+# Online mode only: the local tunnel address allowed to speak for visitors
+# through X-Forwarded-For. Leave this out for normal use.
+# trusted-proxy = 127.0.0.1

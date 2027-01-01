@@ -1,0 +1,793 @@
+NEXUS DOMAIN - CONNECTING YOUR COMPUTERS
+(no internet needed, no account, and nothing you have made leaves your network)
+
+GUIDE WITH PICTURES: open "Guide with pictures/Guide with pictures.html" in
+any browser to see the same steps with screenshots of each screen. The Word
+copy is "Nexus Domain - Guide with pictures.docx". In the app, the Help page
+has an "Open the picture guide" button that opens the HTML guide in a new tab.
+
+WHAT HAPPENS
+  One computer becomes the host. The others use it through their normal
+  browser - nothing gets installed on them. Everyone signs in with a NAME,
+  so every file shows who last changed it and on which computer.
+  Files live in the "Domains" folder inside this Nexus Domain folder, on the
+  computer that runs it.
+  That one computer can hold SEVERAL domains - a studio, a family, a client's
+  job - each with its own rooms, its own people and its own access code. The
+  code you type is what chooses which domain your browser lands in. One
+  address, one black window, as many domains behind it as you need.
+
+
+STEP 1 - ON THE MAIN COMPUTER (the one that will hold the files)
+  1. Double-click:  Open Nexus Domain.cmd
+     It uses this folder's node\node.exe first. If that is missing, it looks
+     for Node.js installed in Program Files, then on your PATH. If none is
+     found, install the LTS version from https://nodejs.org once, then
+     double-click the launcher again. Every computer that only opens the
+     address in a browser needs nothing installed.
+  2. A black window opens with lines like:
+
+        This computer (the host)  :  http://192.168.1.42:8642
+        Or by its name            :  http://STUDIO-PC:8642
+                                   (the name does not change when the number does;
+                                    use it if your Wi-Fi can find computer names)
+        Other computers           :  type either address in their browser
+
+        Domains on this address   :  2  (the code decides which one you enter)
+            Main              code 4821   rooms: Shared, Comic work
+            Client work       code 1430   rooms: Job 41
+
+        Files live in             :  C:\...\Nexus Domain\Domains
+
+     Write down or photograph the address and the code of the domain each
+     person needs. Every domain has its own 4 digits; the address is shared.
+     The name address (http://STUDIO-PC:8642 above) is worth sharing too: it
+     stays the same when the number changes. See "WHEN THE NUMBER KEEPS
+     CHANGING" below for the one-minute test of whether your Wi-Fi allows it.
+  3. Your browser opens the page by itself.
+  4. Windows may ask whether to allow Node.js through its firewall. On shared
+     school Wi-Fi, keep the network Public. Allow the exact runner the launcher
+     is using - normally this folder's node\node.exe; if it fell back to an
+     installed copy, allow that program - on the ACTIVE network profile, with
+     administrator help if needed and preferably limited to trusted LAN peers.
+     A Private-only rule does not cover Public Wi-Fi. Never disable the whole
+     firewall.
+  5. Keep the black window open while you share. Closing it stops sharing;
+     scratch rooms start empty on the next start, but what they held is kept
+     in "Cleared scratch" and can be brought back from the room's page.
+
+  ON A MAC AS THE MAIN COMPUTER
+  Double-click  Open Nexus Domain.command  instead. Two differences:
+    - The Node.js inside this folder is the Windows one, so that Mac needs
+      the LTS version of Node.js installed once from https://nodejs.org
+      (about 50 MB). Every other computer still needs nothing.
+    - If Finder refuses to run the file the first time, it needs the
+      "allow" tick: right-click the file > Open, or open a Terminal in this
+      folder and run   chmod +x "Open Nexus Domain.command"   once.
+  On the network side nothing else changes - the Mac prints an address and
+  everyone else opens it in a browser, Windows or not.
+
+  THE PORT NUMBER
+  Nexus Domain listens on 8642. If some other program on that computer
+  already holds 8642, it quietly moves to 8643 and prints a NOTE in
+  the black window saying so - use the address the window shows, not a
+  remembered one. To pin a number yourself, open the launcher in Notepad and
+  un-comment the NEXUS_DOMAIN_PORT line at the top.
+
+
+STEP 2 - SEVERAL DOMAINS ON ONE COMPUTER
+  A domain is a completely separate world inside the same program: its own
+  rooms, its own people list, its own messages, its own files and its own
+  4-digit code. Nobody in one domain can see, search or touch another. Use
+  them to keep things that must not mix apart - the studio, the family, one
+  client's job - without a second computer or a second black window.
+
+  The address stays the same. THE CODE IS WHAT PICKS THE DOMAIN. Type 4821 and
+  you are in Main; type 1430 and you are in Client work. Nothing else changes.
+
+  On the first start, the folders that used to sit loose in this folder -
+  "Rooms", "Hub" and "Retired rooms" - are moved as they are into
+  "Domains\Main". That is one move, not a copy, so a full Rooms folder does
+  not take any time. Your old code keeps working. Nothing is duplicated and
+  nothing is left behind.
+
+  IN THE PAGE, PRESS THE DOMAIN NAME AT THE TOP OF THE LEFT COLUMN
+    - "Switch domain" lists every domain on this computer with its code; pick
+      one and type its code. Your screen moves to it; the other domains are
+      untouched.
+    - "Make a new domain" asks for a name and invents its own 4 digits, and
+      prints the pair in the black window too. It starts with one empty "Shared"
+      room, exactly like a fresh install.
+    - "Domain settings" is only for the person who RUNS the domain - whoever
+      made it. There they can rename it, roll a new access code, or hand the
+      domain over to someone else. A domain nobody has claimed yet can be taken
+      up by the first person to press "I run this domain".
+    - "Close this domain" retires it: the whole domain folder - every room,
+      file, version and message inside it - moves to "Retired domains" with the
+      date on the end. Nothing is deleted. It asks you to type the domain name
+      back first, because closing one takes it away from everyone using it.
+      The last domain on the computer cannot be closed; somebody has to answer.
+
+    Up to 8 domains per computer. Changing a domain's code tells every page
+    standing in it, because the number they are holding stops working.
+
+  TWO THINGS TO KNOW BEFORE THE FIRST DOMAIN APPEARS
+    - The move into "Domains\Main" happens the first time the NEW program is
+      started. Close the black window and double-click the launcher again; the
+      next window prints the domain list. Until you do that, nothing has
+      changed and your old folders are still where they were.
+    - The name of the domain you are standing in is printed at the top of the
+      left-hand column, beside "Switch or make one". Read it before you send
+      anything - a file dropped in the wrong domain is not in the wrong place
+      on purpose, and the other domain cannot see it.
+
+
+STEP 3 - ON EVERY OTHER COMPUTER
+  These computers need NOTHING installed. Not Node.js, not this folder.
+  They need a network path to the host that allows device-to-device traffic.
+  The same Wi-Fi name or sitting nearby does not guarantee reachability.
+  Browser-only clients on shared school Wi-Fi can stay Public; no Private
+  switch or inbound host-program firewall rule is needed on those clients.
+
+  1. Open any browser (Edge, Chrome, Firefox).
+  2. In the address bar at the top, type the address exactly as it appears in
+     the black window, for example:
+
+        http://192.168.1.42:8642
+
+     Type "http://" - not "https://" and not "www".
+     This is not a website on the internet; it is an address inside your own
+     house or studio.
+
+     ON A PHONE, SCAN IT INSTEAD OF TYPING (1.4): on the host, open Help. Under
+     the address there is a square picture of it. Open the phone's camera, point
+     it at the picture, and tap the address that pops up. The phone lands on the
+     same sign-in page as any other computer, and still needs the 4-digit code.
+     The phone must be on the same Wi-Fi - the picture passes the address on, it
+     does not make a connection that was not there.
+  3. The page asks for two things:
+        Your name      - what everyone else sees on files you change.
+        Access code    - the 4 digits of the domain that person should be in.
+     The browser remembers both, so you only do this once per computer. That
+     remembered code is also what re-opens the same domain next time, so a
+     client who should never see the studio only ever gets one code typed in.
+  4. That computer is now linked. Send a file from it, and every other browser
+     sees it within a second without refreshing. You also see the other
+     person's name appear in the People list.
+
+  Anyone can change their displayed name later with the "I am: ..." button
+  at the bottom of the left-hand column.
+
+  TWO BUTTONS THAT ANSWER "IS IT CONNECTED?"
+  "Check connection" sits on the sign-in page and in Help. It waits up to 8
+  seconds for THIS browser to reach the host and needs no access code. It says
+  nothing about other devices, and a green result does not mean a file or
+  message finished saving - wait for that message on its own.
+  Help also shows the live state. "Reconnect now" retries it without reloading
+  the page or clearing a draft you were typing.
+  Try both before restarting a running host: a restart starts scratch rooms
+  empty, though what they held is kept in Cleared scratch and can be brought back.
+
+  THE DOT THAT SAYS "UP TO DATE" (like OneDrive, but offline)
+  Beside the name at the top left is a small dot and a word. Read it the way you
+  would OneDrive's tick:
+    Up to date    this page matches the main computer right now.
+    Updating...   somebody else's change is landing this moment; the dot pulses
+                  and then goes back to Up to date.
+    Reconnecting  the live line dropped and is trying again by itself.
+    Offline       no line just now - you are seeing the last copy, and it catches
+                  up on its own when the connection comes back.
+  When another computer changes a file, that file's card glows blue for a moment
+  and says "just updated" on your screen too, so you can see what moved. Your own
+  saves do not glow. None of this is cloud sync - it only ever talks to the main
+  computer on your own network, and nothing goes to the internet.
+
+  IF THE FIRST TRY WILL NOT CONNECT
+  This is the usual cause of "we are on the same Wi-Fi but it won't open".
+  Work down the list and stop at the one that fits.
+
+  1. Black window open?                              Most common.
+     The main computer IS the server. If its black window was closed or that
+     computer went to sleep, nobody else can reach it. Open the launcher again
+     and read the address fresh - it can change when the router restarts.
+
+  2. "http://" and not "https://".                   Second most common.
+     Modern browsers quietly try to force a secure connection. If the page
+     shows "your connection is not private", "secure connection failed" or a
+     certificate warning, the browser did that by itself - Nexus Domain never
+     asks for one. Delete the whole address, retype http:// at the front and
+     press Enter. On Chrome or Edge, if it keeps happening, turn off
+     "Always use secure connections" in Settings > Privacy and security.
+
+  3. Is it a GUEST or isolated network?              Very common in cafes,
+     hostels, campuses, offices and shared houses.
+     Such networks often use "client isolation" (also called AP isolation,
+     wireless isolation, or "let devices see each other" turned off). Devices
+     on the same Wi-Fi name are then forbidden from talking to each other, on
+     purpose. Nothing in Nexus Domain can beat that.
+     If the main school Wi-Fi is the only network available, do not hunt for a
+     workaround: ask school IT to check whether communication between these two
+     devices is allowed, and give them the host address and port. A hotspot,
+     VPN or your own router would sidestep the school network rather than fix
+     it, and is not the answer here.
+
+  4. The firewall never gave this program permission.
+     The first time the black window runs, Windows pops up a question. If
+     "Cancel" was pressed, incoming connections stay blocked. Close the
+     launcher, open it again, and press "Allow access" when asked.
+     ON SHARED SCHOOL WI-FI, LEAVE THE NETWORK SET TO PUBLIC. Public is the
+     safer choice on a network you do not own, and it does not stop Nexus
+     Domain - it just means the rules applied are the Public ones. Changing
+     the profile to Private is NOT required, and computers that only open the
+     page in a browser never need to change theirs.
+     The host needs an allow rule for the exact Node.js runner it is using on
+     the profile in use: normally this folder's node\node.exe on Windows, or the
+     installed copy if the launcher fell back to it. If that prompt does not
+     appear or the setting is locked, the administrator has to add the rule -
+     say it is for a local file-sharing program on port 8642, and keep the rule
+     as narrow as the school allows. Never turn the firewall off to test.
+     A rule created while the profile was Private does not cover a Public
+     network, which is the usual reason it worked yesterday and not today.
+
+  5. A VPN or ad-blocking VPN app is running.
+     On the main computer OR the one trying to connect: Windscribe, Proton,
+     Nord, or a phone with Private DNS / an ad-blocking VPN profile. These
+     swallow local addresses. Turn the VPN off and try again.
+
+  6. The main computer has more than one number.
+     Virtual machines, Docker, Bluetooth networking and VPNs give a computer
+     extra addresses, and the wrong one can be printed first. Nexus Domain now
+     puts the real network card first, and the black window prints "If that
+     address refuses try ..." with the next numbers. The Help page inside the
+     app lists every number that computer answers on - copy from there.
+
+  7. Third-party antivirus firewall.
+     Norton, McAfee, Kaspersky, Bitdefender and friends block incoming
+     connections even when Windows is happy. Look for a "firewall", "network
+     protection" or "allow this app on the local network" setting, or pause it
+     once to see whether that is the culprit.
+
+  8. "But it works over there."
+     That is a clue, not proof. The working computer may be on a different
+     access point, a different routed segment, or a network with different
+     rules. Same Wi-Fi name and close seats do not settle reachability, and
+     different last parts of an IP address do not prove separation either - a
+     wide mask can hold both. Compare the two devices using the exact same
+     address, then read the logs in the next item.
+
+  9. Compare the connection logs.
+     On the MAIN computer, the Help page has a card that shows these logs - who
+     has reached the app and the newest events, with a filter for other
+     computers or for problems. Only the main computer sees that card. You can
+     also open Logs\connections.txt in Notepad. Logging begins
+     when this version of the program starts; it cannot show earlier attempts.
+     Ask the other device to try the address, then reopen the log to see the
+     newest lines at the bottom. Times are UTC (marked Z), not local time.
+
+     tcp-open        that IP reached the app; it does not mean a successful join
+     request         the browser began a request, even if it has not finished
+     response        status 200 is OK; 401 means an access code is needed/rejected
+     client-error    an unreadable request; https-on-http-port means use http://
+     request-aborted a request or live message stream closed before finishing
+     tcp-close       that network connection closed; browsers do this normally
+
+     If the host's own address opens locally but the other device has no entry,
+     compare its exact address, Wi-Fi connection and any VPN, then check firewall
+     and school network rules. A missing entry alone cannot identify the cause.
+     With one running instance in the folder, each file holds at most 2 MB plus
+     one older file, connections.previous.txt.
+     Logs keep IPs but no codes, cookies or message contents; they stay on the
+     host and do not travel in transfer copies or update packs. See README.txt
+     under CONNECTION LOGS for the full explanation.
+
+
+WHEN THE NUMBER KEEPS CHANGING
+  The number in the address (192.168.1.42 above) is handed to the host by the
+  Wi-Fi, and it can change every time the host reconnects or the router
+  restarts. When the whole school is offline there is no easy way to pass a new
+  number around. So the app also shows the host's NAME as an address, like
+  http://STUDIO-PC:8642 - the computer's own name, which does not change when
+  the number does. You will find it in the black window ("Or by its name") and
+  in Help under "Address for other computers", each with a Copy button.
+
+  A name only works if the network can look names up. Windows computers on the
+  same Wi-Fi usually can, with no internet at all. Some school Wi-Fi blocks that
+  lookup even though the number still works. The app cannot tell which kind you
+  are on from here - so try it once:
+
+    1. On the host, open Help and copy the NAME address.
+    2. On another computer on the same Wi-Fi, paste it into the browser bar.
+    3. It opens? Then the name works here. Share the name from then on. It keeps
+       working after the number changes, so nobody has to pass a new address
+       around again - which is exactly the problem during an offline incident.
+    4. It will not open, but the number address does? This Wi-Fi is blocking name
+       lookup. Keep using the number. For a lasting fix, ask school IT to give
+       the host a fixed number (a "DHCP reservation") that never changes. That
+       is a network setting on their side, not something this app can do.
+
+  Either way the access code is unchanged: the name and the number reach the
+  same domains, and the 4 digits still decide which one you enter.
+
+  Help also draws the number address as a scannable picture (1.4). It is made
+  fresh each time you open Help, so it always shows the address that host is
+  using now - if the number changed while you were away, the picture has changed
+  with it. Scanning it is the quickest way to get a phone or a new computer onto
+  the right address without reading digits out loud.
+
+
+STEP 4 - ROOMS
+  A room is its own shelf, inside one domain. The same file name can sit in two
+  rooms and they never mix, and rooms in different domains cannot see each other
+  at all. Use rooms to keep projects apart - one room per comic, one per client,
+  one for things you are only trying out.
+
+  Press "+ New room" in the left-hand column and choose:
+
+    PERMANENT - keeps everything
+      For long work. Files, versions and history stay until YOU retire the
+      room. This is what "Shared" and any project room are.
+
+    SCRATCH - starts empty after a restart
+      For quick, throwaway work. The next time the black window is started
+      up, that room is empty again - but its files are not thrown away. They
+      move to "Cleared scratch" inside the domain, and a "Bring them back"
+      button on the room's page returns them as ordinary saves. The last three
+      clears per room are kept.
+
+  A room that is in use shows a tag at the top of the page saying which kind
+  it is, so nobody assumes a scratch room will still hold files tomorrow.
+
+  CLOSING A ROOM - shutting it on your own screen
+    "Close this room" (under the room list) shuts that room on YOUR computer
+    and puts you back at the room list, where you can open a different one.
+    - Nothing moves on disk. The files, the history and everyone else's windows
+      stay exactly as they were.
+    - The other person keeps working in that room; only your screen leaves it.
+    - Reopen it any time by clicking its name, or from the big cards on the
+      room list. If you shut the browser by accident, the page remembers which
+      rooms you had closed and shows the list again.
+    - Dropping a file while every room is closed does not vanish - the page
+      tells you to pick a room first, then drop it again.
+    Use this to tidy your screen between projects. Use RETIRE below to actually
+    finish a project.
+
+  RETIRING A ROOM
+  "Retire this room" moves the whole room - files and history - into
+  "Domains\<domain>\Retired rooms", with the date on the end. Nothing is ever
+  deleted. To bring work back, copy that folder out of Retired rooms with
+  Windows Explorer while Nexus Domain is closed.
+
+  Closing a DOMAIN is the same idea one level up: "Close this domain" puts the
+  whole thing - every room, file and history inside it - into "Retired domains"
+  beside the program. See STEP 2.
+
+
+STEP 5 - SENDING AND UPDATING FILES
+  - Drag Word / Excel / PowerPoint / PDF / image files onto the page, or press
+    "Send files". They are filed automatically into Documents, Spreadsheets,
+    Presentations, Notes or Other by their type.
+  - Big files go in pieces, and each piece is saved before the next one starts.
+    If the Wi-Fi drops, or you press Stop on the upload row, what arrived is
+    kept - send the same file again and it picks up where it stopped, even after
+    the page or the host has been closed. A half-sent file is tidied away after
+    a day if it is never finished.
+  - Every file card shows a coloured circle with the person's initials, their
+    name, and the computer it came from.
+  - "History" on any file shows every earlier copy, with who sent it and when.
+    Download an old copy, or press "Make this current" to bring it back.
+  - "New note" opens the built-in editor for plain text - quick script notes,
+    instructions, a shot list. It saves itself as you type.
+
+
+STEP 6 - CHANGING A DOCUMENT OR SPREADSHEET PROPERLY
+  Editing in the browser is only good for notes. For a real Word, Excel or
+  PowerPoint file, use the file's own program on your computer:
+
+  1. On the file card press "Open in Word" (or "Open in Excel", "Open in
+     PowerPoint" - the button names the program that belongs to that file).
+     Nexus Domain hands you a copy under exactly the same name and marks the
+     card "out with you in Word", so nobody else starts the same edit.
+  2. Open that copy from your browser's download bar (or press Ctrl+J and
+     click it). Your browser may refuse to start Word by itself - a web page
+     is not allowed to launch programs, so this one click is yours to press.
+  3. Change it, then press SAVE. Do not use Save As and do not rename it - it
+     must stay the same file name, or it becomes a second file instead of the
+     new version of this one.
+  4. Send it back: press "Send my changed copy" in the box on the screen, or
+     just drop the file anywhere on the page. It becomes the copy everyone
+     uses, the one before it moves into History, and the "out with..." mark
+     clears itself.
+
+  If your browser saved it as "name (1).docx" instead, drop that on the page
+  anyway - Nexus Domain notices the name and asks "Is this a changed copy?"
+  so you can update the real file rather than make a duplicate.
+
+  If you decided not to edit after all, press "Give it back" on the card to
+  clear the mark. If you forget, the mark disappears on its own after about
+  12 hours so an abandoned edit cannot block the room forever.
+
+  Two people can still overlap if both edit at once. Nothing is destroyed -
+  the later send wins the "current" spot and both copies stay in History.
+  See "IF TWO PEOPLE CHANGE THE SAME FILE" below.
+
+
+STEP 7 - MESSAGES, DIRECT MESSAGES AND ANNOUNCEMENTS
+  Press "Messages" at the bottom of the left-hand column. Everyone in the room
+  sees the same list, and a number on the button shows what you have not read
+  yet. Your own words never count as unread.
+
+    - Type in the box and press Send. Enter sends, Shift+Enter starts a new line.
+    - A short chime plays and a strip appears at the top saying how many lines
+      arrived while you were looking elsewhere; press "Show me" to jump to them.
+    - Messages are stored in that room's own "messages.json" on the main
+      computer. They never go online, and the newest 300 are kept.
+
+  ANNOUNCEMENTS ARE DIFFERENT. They are louder: every computer that has the
+  page open gets a pop-up box it has to press "Got it" on, and computers with
+  the page CLOSED can still get one through the notifier described below.
+
+  Only the person who RUNS the room can announce. That is whoever made the room.
+    - A room made before this feature has nobody running it, so the first
+      person to press "I run this room" takes charge of it.
+    - The person in charge can press "Hand it over" to give it to someone else.
+    - The room list shows who runs each room, so it is never a mystery.
+  Everyone can still chat, whether or not they run the room.
+
+  DIRECT MESSAGES - just two people
+  Press "Direct" next to Chat, then pick a person in the People list (or press
+  "Message" beside their name). What you write goes to that one person alone.
+    - Only the two names on the line can ever read it. It is not a room, so it
+      never appears in a room's message list and never in anybody's activity
+      feed. The main computer's own files keep it in that domain's
+      "Hub\dms.json", one thread per pair of names.
+    - Threads you already have show as chips along the top of Messages. A chip
+      that lights up has something unread; the unread number on the "Messages"
+      button counts room chat and direct lines together.
+    - "Back to the room" leaves the private line and returns you to everyone.
+    - You and the other person can be in different rooms and still talk -
+      a direct line is per domain, not per room. Both of you must be in the
+      SAME domain; names do not carry across it.
+    - "Take back" on one of your own lines removes it for good, for both of
+      you. Not even the person who runs the domain can read what was taken.
+
+  A FILE ON A DIRECT LINE
+  Press "Send a file" under the message box to pass a file to that one person
+  alone - a sketch, a reference, a page of notes - without putting it in the
+  room for everyone.
+    - Only the two of you can send or download it. It is kept on a shelf keyed
+      to your pair of names in "Hub\dm-files", never in a room. A third person,
+      and even the one who runs the domain, cannot reach it.
+    - It travels in pieces and survives a drop, exactly like a room upload: send
+      the same file again and it continues from where it stopped.
+    - The file shows in the line with a Download button. Either of you can press
+      it to save your own copy.
+    - "Take back" on a file YOU sent is stronger than on words: it removes the
+      file itself from the host completely, for both of you, with nothing left
+      on disk. Anyone who already downloaded it keeps their own copy - taking it
+      back cannot reach into their computer.
+
+  TAKING A MESSAGE BACK
+  Anyone can press "Take back" beside a line THEY sent, in a room or on a
+  direct line. It is a real delete, not a hide:
+    - In a room, the words go and everyone is shown a grey line saying
+      "Pel took this message back". Nobody can read the original again.
+    - The person who RUNS that room keeps a log of what was taken - the words,
+      who said them and when - in the room's own "state\deleted.json". Press
+      "See taken-back messages" at the top of Messages. Only the runner of
+      that room can open it; nobody else, in that room or out of it, gets
+      anywhere near it. This is so a promise, a leak or an insult can still be
+      accounted for afterwards.
+    - On a direct line there is no log, for either side. Once both people have
+      taken it back, it is gone from the two of them and from the disk.
+    - You cannot take back somebody else's line. Only their own sender, or the
+      runner of that room for the log, can.
+    - The newest 200 taken-back lines per room are kept. Nothing older than
+      that is stored anywhere.
+
+  POP-UPS WHEN THE PAGE IS CLOSED
+  A web page is not allowed to disturb your computer after you close it, so
+  each computer gets its own small watcher instead - nothing is installed.
+    1. In Messages, press "Get the Windows notifier" (or "Mac" on a Mac).
+       It downloads one file called "Watch messages".
+    2. Keep it anywhere on that computer and double-click it. A small window
+       opens saying it is watching. Leave it running; close the window to stop.
+    3. From then on, an announcement in any room of your domain pops up as a
+       real Windows or macOS notification, with the room and the person's name
+       on it - and a direct message addressed to YOU pops up too, with the
+       name it came from.
+
+  The first time, Windows may warn that the file came from the network: choose
+  "More info" then "Run anyway", or right-click the file, pick Properties and
+  tick Unblock. On a Mac, right-click the file and choose Open (once), or run
+  "chmod +x Watch messages.command" in Terminal if Finder refuses outright.
+
+  Download the watcher while you are signed in, because it is made for the name
+  you are using - that is how it knows which direct lines are yours. It needs
+  the main computer to be running. It carries the address you used to open the
+  page, so download it from the computer that will run it - not from another
+  one. If the black window later shows a different number, or the domain's code
+  was changed, download the watcher again. It shows announcements and direct
+  messages, never ordinary chat.
+
+
+IF TWO PEOPLE CHANGE THE SAME FILE
+  Nothing is lost. Whoever sends second takes the "current" spot, but the copy
+  that was there is kept in History and the file gets an "overlapped" mark so
+  you can see it happened - with the other person's name on it. Download the
+  older copy and merge by hand if you need both.
+
+  For notes the same situation gets a proper choice box instead:
+  Keep mine / Take theirs / Combine both. The version you throw away is still
+  in the note's history.
+
+
+STEP 8 - KEEPING THE OTHER COMPUTERS UP TO DATE
+  When the program itself changes, the other computers need the new files. This
+  is only about the program. Nobody's rooms, files, names or messages are ever
+  inside an update, and an update cannot delete them.
+
+  On the main computer - make a pack:
+    1. Double-click  Publish update.cmd  (it sits beside "Open Nexus Domain").
+    2. Type the new version number when it asks - 1.3, or 1.3.2, digits and
+       dots only - and one line saying what changed.
+    3. It writes a zip into the  Updates  folder beside it and tells you where.
+       That is the whole job. Nothing else on this computer changes except the
+       version number file, and nothing is sent anywhere - the script only
+       writes files.
+
+  Which of the two packs:
+    Update pack       small - about 150 KB at version 1.4. For a computer that
+                      already runs Nexus Domain, so it already has Node.js.
+                      This is the one you almost always want.
+    First-time pack   about 41 MB to download, because it carries Node.js inside
+                      it (it unpacks to around 106 MB). If the LTS version of
+                      Node.js is installed from https://nodejs.org first, the
+                      small update pack is enough even on a brand-new computer.
+                      The script asks whether to build the big pack; answer no
+                      unless someone specifically wants the bundled runner.
+
+  On each other computer - take the update:
+    1. Open the page and press  Updates  in the left sidebar.
+    2. It lists the packs on the main computer's disk and marks the ones that
+       are newer than the version you are on. Press  Take this pack.
+    3. Close the black window on that computer if it is open.
+    4. Unzip the pack over that computer's own  Nexus Domain  folder, saying
+       yes to replacing the files it asks about. Only program files are inside,
+       so that is all it can replace.
+    5. Double-click  Open Nexus Domain  again. Everyone else just refreshes
+       their browser.
+
+    The main computer is already on the new version - it is the one that made
+    the pack - so it takes nothing.
+
+  With the internet: the updates website
+    The  Updates Site  folder can also hold a plain web page that lists the same
+    packs, with the small ones ready to download, so a computer on the other side
+    of the country can take an update. Nothing about that is needed for the steps
+    above, and Nexus Domain never contacts the website by itself. Press  Updates
+    works with the internet switched off, because it reads a folder, not a
+    service.
+
+
+TROUBLE
+  "This site can't be reached" on the other computer
+    - Both computers must be on the same Wi-Fi / same router.
+    - Is the black window still open on the main computer?
+    - Did you type http:// and not https://?
+    - The number can change when the router restarts. Read the fresh address
+      from the black window, or use the name address ("Or by its name"), which
+      does not change - see "WHEN THE NUMBER KEEPS CHANGING" above.
+    - Firewall: the host program needs an allow rule on the profile in use.
+      On shared school Wi-Fi leave that profile Public and have the
+      administrator allow the exact Node.js runner being used - normally this
+      folder's node\node.exe, or the installed copy if the launcher fell back
+      to it. See item 4 above.
+    - Guest or work Wi-Fi often forbids devices from seeing each other at all
+      (client isolation), and VPN apps swallow local addresses.
+    - The full ordered checklist is under STEP 3, "IF THE FIRST TRY WILL NOT
+      CONNECT". Start at item 1 - the two causes above account for most cases.
+
+  Code rejected
+    - The code is one of the 4-digit numbers printed in the black window - each
+      domain on that computer has its own. If the person is meant to be in a
+      different domain, use that domain's code instead.
+    - A code stays the same across restarts. It changes only if the runner of
+      that domain rolls a new one from "Domain settings", or if this folder is
+      deleted and rebuilt. When it changes, every page standing in that domain
+      is told on screen, and old watchers stop working until re-downloaded.
+
+  Making a domain never finishes, or a claim goes quiet (fixed in 1.4)
+    - Before 1.4 the page could wait forever on a host that was not answering,
+      and a name that was already taken looked like the same endless spinner.
+      Both now say what happened.
+    - "The host did not answer in time" means 15 seconds passed with no reply.
+      Check the black window is still open on the main computer and that this
+      computer is on the same Wi-Fi, then press it again. Nothing was made, and
+      nothing was half-made.
+    - "Could not reach the host" means the request never got there at all - the
+      address changed, the host stopped, or the network path is blocked. Read
+      the fresh address in the black window and try that.
+    - A name already in use, or the limit of 8 domains on one computer, now
+      comes back as that reason on screen instead of a spinner. Pick another
+      name, or close a domain you no longer use.
+    - Claiming a domain somebody else already runs says who runs it, rather than
+      failing silently. Only the person who made a domain runs it.
+
+  No message pop-ups on a computer
+    - Announcements and direct messages only: ordinary chat shows on the page,
+      not as a pop-up.
+    - Is that computer's "Watch messages" window still open?
+    - Is the black window open on the main computer, and does the address in
+      the watcher file still match it? If not, download the watcher again.
+    - The access code and your name are baked into the watcher when it is
+      downloaded. A watcher made under the wrong name will never show you
+      somebody else's direct messages, and one made before a code change is
+      deaf. Download a fresh one, signed in as the right person.
+
+  A person's name is wrong, or two people used the same name
+    - Each person presses "I am: ..." and types their own name. Files already
+      sent keep the name that was used at the time - that is the record of who
+      did what. A direct line follows the same rule: names must match exactly
+      the way they were typed, so fix a spelling before expecting replies.
+
+  "I typed the code and got a domain with rooms I do not know"
+    - That is not a fault, it is how it works: the code picks the domain. Two
+      codes on one computer open two different worlds. Read the code list in the
+      black window and use the one for the domain that person belongs in.
+    - Nobody in one domain can read another domain's rooms, people or messages,
+      so if work is missing it is in the other domain, not gone.
+
+  Someone took a message back - can it be read?
+    - In a room: only the person who RUNS that room, through "See taken-back
+      messages". Anyone else pressing it is refused by the main computer itself.
+    - On a direct line: no. Taking a private line back removes it for both
+      people and leaves nothing on disk for anybody to read.
+    - The words are not in the room's message list any more either way.
+
+  "My scratch room is empty"
+    - That is what a scratch room is for. It starts empty on the next start.
+      What it held is kept in "Cleared scratch": open the room and press
+      "Bring them back" to return those files as ordinary saves. The last three
+      clears per room are kept. If you need the files to stay put from now on,
+      make the room permanent (retire it and open a permanent one).
+
+  Two main computers at once
+    - Don't. Only run "Open Nexus Domain.cmd" on one machine. Everyone else
+      opens the address.
+
+  "Nexus Domain cannot find Node.js on this computer"
+    - The launcher checked this folder's node\node.exe, the usual Windows
+      install in Program Files, and Node.js on PATH; none was available.
+      Copy the whole folder again including "node", or install the LTS version
+      from https://nodejs.org once, then open the launcher again. Antivirus
+      quarantining node.exe can also remove the bundled copy.
+
+  "Port 8642 is in use - trying 8643"
+    - Not a problem and nothing to fix: it took the next free number.
+      Everyone must use the address printed on the line below that note.
+
+  "The Updates page says there is nothing there"
+    - That computer's own  Updates  folder is empty, which is normal on
+      anything except the main computer. Packs are made on the main one and
+      the rest take them from there through the network.
+    - On the main computer it means no pack has been built yet: double-click
+      Publish update.cmd once and the page fills in.
+
+  "I put a pack on another computer and the version did not change"
+    - The black window on that computer was still open, or the files landed in
+      the wrong folder. The zip has to be unzipped OVER the folder that holds
+      "Open Nexus Domain", not inside a new folder beside it. Close the black
+      window, unzip again saying yes to replacing, then start it.
+
+  "The website does not show the version I just made"
+    - Making a pack only refreshes the website's files on this computer; it does
+      not send anything. Those files go online separately, onto Netlify - ask in
+      a Nexus Domain chat to "publish the updates site", or run the one command
+      written in  Updates Site\Where the site lives.txt .
+    - The  first-time pack  only appears when the host built one: the publisher
+      asks about it at the end, and the answer is no unless someone is starting
+      on a brand-new machine. Ask for it, or take the Updates folder on a stick -
+      it is about 41 MB either way, and nothing else about it differs.
+
+HANDING SOMEONE THEIR OWN COPY OF THE PROGRAM
+  If someone gave YOU this folder already made - skip this whole section. You
+  have everything you need; start at STEP 1 above. This is for the person who
+  owns the original folder and wants to pass a copy on.
+
+  Two different things get asked for here. Do not mix them up.
+
+    1. They join ONE OF YOUR DOMAINS - they work in YOUR rooms, on YOUR files.
+       Give them nothing at all. They just open your address in their browser
+       (STEP 3 above) and type the access code of the domain you want them in.
+       That one code is the whole invitation: they can never reach a domain
+       whose code they do not have.
+
+    2. They run THEIR OWN Nexus Domain - their own computer, their own rooms,
+       their own files, nothing to do with yours. This is that route.
+
+  To make the copy you hand over:
+    1. On YOUR computer, double-click:  Make transfer folder.cmd
+       It is in this folder, beside the launchers.
+    2. It fills the folder beside this one, "Nexus Domain - Transfer", with
+       the program only. The window says so and pauses at the end; press a key
+       to close it.
+    3. Copy that whole "Nexus Domain - Transfer" folder onto a stick, or send
+       it however you send big files.
+    4. They drop it anywhere on their computer - Desktop is fine - and
+       double-click  Open Nexus Domain.cmd  (or .command on a Mac). On Windows
+       it uses the bundled Node.js, or an installed copy if the bundled one is
+       missing; a Mac needs the LTS version from https://nodejs.org once. On its
+       first start it makes its own "Domains\Main" folder with one empty
+       "Shared" room and its own 4-digit code. From there they can add their own
+       domains, and you never appear in any of them.
+
+  What never travels with the copy:
+    The "Domains" folder and the "Retired domains" folder stay in YOUR folder.
+    Those hold every domain, and inside each one the files people sent you, the
+    names, the activity lists, the room chats, the direct messages and the rooms
+    and domains you closed. The script only ever writes the copy - it does not
+    touch your work, and it is safe to run it as many times as you like.
+
+    Also left out on purpose: the "Updates" folder, the "Updates Site" folder,
+    "Publish update.cmd" and "Publish update.ps1". Those are the tools of
+    whoever keeps the original program, and they hold no password or code for a
+    website to let through - the website is only files. The person you hand the
+    copy to makes their own packs on their own machine with their own numbers;
+    they start clean, and never reach yours.
+
+  Run it again any time you update the program, then hand the new copy out.
+  Files that already match are skipped, so the second run finishes quickly.
+
+  One note: if you ever double-clicked the launcher INSIDE the copy folder to
+  test it, that copy built its own Domains folder, with its own rooms, names and
+  code. The script moves that aside to "..\Transfer copy - room data found"
+  rather than deleting it, so you can look through it yourself and delete what
+  you are sure of. Either way, the folder you hand over is clean.
+
+BACKUP
+  The only part that holds YOUR work is the "Domains" folder - one folder per
+  domain, and inside each one its own Rooms, Hub and Retired rooms. Every room
+  has its own Library and its own saved versions inside it. Copy that whole
+  folder whenever you want a backup, or copy the entire Nexus Domain folder to
+  move everything to a different computer. The "node" sub-folder is just the
+  program runner (about 106 MB); it holds none of your files, so a backup of
+  Domains alone is small and enough. Add "Retired domains" too if you want the
+  domains you have closed to come along.
+
+  ONE CLICK DOES THAT COPY FOR YOU (1.4). On the main computer, open Help and
+  press "Back up everything now". Your browser saves one zip, named with today's
+  date, holding every domain and every closed-away domain - rooms, files, saved
+  versions, names and codes. The host builds it as it goes, so a folder full of
+  gigabytes does not have to be squeezed into memory first. Nothing is uploaded:
+  the zip comes off that computer's disk and into your Downloads, and it works
+  with the internet out.
+
+  Put that zip somewhere that is not this computer - another folder, a stick, a
+  drive you already use. To bring it back: close the black window, unzip the
+  file, and drop the Domains folder it holds into the Nexus Domain folder beside
+  the program, letting it replace the old one. Start it again and everything is
+  where you left it. It is an ordinary zip, so any unzip program opens it.
+
+  The button is on the main computer only, and the host refuses that request
+  from any other computer as well - one domain's code must never open everybody's
+  work. Other computers keep their own copies by copying the folder as above.
+
+  The "Updates" folder does not need backing up - every pack in it can be made
+  again in a moment with Publish update.cmd, and none of them hold a thing you
+  made.
+
+PRIVACY
+  Traffic never leaves your local network. There is no cloud, no sign-in and
+  no internet call. Turning off the router or losing the internet changes
+  nothing. The access code keeps strangers on the Wi-Fi out, and keeps each
+  domain sealed from the others on the same computer; it is a door code, not a
+  lock - only invite people you know onto the network. Direct messages are
+  readable by the two people they are between, and by nobody else, not even
+  whoever runs the domain. A file sent on a direct line is kept for that pair
+  alone on the same terms, and taking it back removes it from the host for good.
+  The updates website is not a service the app leans on and never was: it is a
+  page of files, and only the small update packs sit on it. Nexus Domain never
+  contacts it, never reports anything to it and cannot tell whether it exists.
+  Making a pack writes files on your own computer and connects to nothing at
+  all; putting those files online is a separate thing you choose to do, and
+  there is no code or password for anybody to get into.

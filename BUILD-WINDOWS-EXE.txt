@@ -1,0 +1,69 @@
+BUILD THE WINDOWS EXE
+
+Run one of these from this folder:
+
+  node build-exe.mjs
+  or double-click "Build Windows exe.cmd"
+
+It zips the program files (excluding Domains, Logs, keys and settings),
+writes sea-build/sea-config.json, and runs Node's single-executable build.
+The result is sea-build/NexusDomain.exe. The helper files are removed at the
+end, so only NexusDomain.exe remains.
+
+Needs Node.js 24 or newer on the build machine. The produced exe runs on
+Windows without Node installed.
+
+For macOS or Linux, run: sh build-exe.sh
+It needs Python 3 and Node.js 24 or newer. The result is sea-build/NexusDomain.
+
+To sign the Windows exe, set NEXUS_CERT_FILE (and NEXUS_CERT_PASSWORD)
+and run sign-windows-exe.cmd. A code-signing certificate is required; without
+one the script cannot sign the file.
+
+GETTING A REAL CODE-SIGNING CERTIFICATE (stops SmartScreen warnings)
+
+  A self-signed certificate only proves the file was signed; it does not
+  remove the SmartScreen warning, because the root is not trusted. To stop
+  the warning you need a certificate issued by a trusted certificate
+  authority (CA).
+
+  1. Buy a code-signing certificate from a CA (OV or, for immediate
+     SmartScreen trust, EV). EV certificates usually ship on a USB token
+     and may need the CA's signing tool instead of a plain .pfx.
+  2. Export or receive a .pfx (PKCS#12) file and its password.
+  3. Set the environment variables, then sign:
+       set NEXUS_CERT_FILE=C:\path\to\your.pfx
+       set NEXUS_CERT_PASSWORD=your-password
+       sign-windows-exe.cmd
+  4. Confirm with: signtool verify /pa sea-build\NexusDomain.exe
+     (no "not trusted" error means the chain is trusted.)
+
+  The script and build-exe.mjs both clear the stale certificate-table entry
+  that Node's signed base binary leaves behind, so signtool can sign the
+  SEA exe. If signing fails with "bad exe format" (0x800700C1), re-run
+  build-exe.mjs first, then sign again.
+
+  Keep the certificate file and password out of the project folder and out
+  of any commit. The self-signed test artifacts (sea-build\NexusDomain-
+  selfsigned.pfx and make-selfsigned-cert.ps1) can be deleted once a real
+  certificate is in use.
+
+MAC SIGNING AND NOTARIZATION (optional)
+
+  macOS Gatekeeper may block an unsigned binary on first run. The .command
+  launcher runs Node, not the binary, so most users only need the Node
+  installer from https://nodejs.org. If you distribute the SEA binary itself
+  (sea-build/NexusDomain) on macOS:
+
+  1. Sign it with your Apple Developer ID:
+       codesign --force --options runtime --sign "Developer ID Application: Your Name (TEAMID)" sea-build/NexusDomain
+  2. Notarize it:
+       xcrun notarytool submit sea-build/NexusDomain --keychain-profile "AC_PROFILE" --wait
+       xcrun stapler staple sea-build/NexusDomain
+  3. Verify:
+       codesign --verify --verbose=2 sea-build/NexusDomain
+       spctl --assess --type exec sea-build/NexusDomain
+
+  These steps need an Apple Developer account ($99/year) and the Xcode
+  command line tools. They are not required for the .command launcher path,
+  which is the supported macOS route.

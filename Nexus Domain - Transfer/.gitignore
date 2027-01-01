@@ -1,0 +1,21 @@
+# Local Netlify folder
+.netlify
+# Signs this computer's sessions; created on first join, never shared
+session.key
+last-backup.txt
+settings.txt
+session-registry.json
+Backups/
+
+Domains/
+Retired domains
+Logs/
+node/
+Nexus Domain - Transfer
+Updates/*.zip
+Updates Site/dist/downloads
+
+# Generated TLS files
+certs/
+# Active guest links
+guest-links.json

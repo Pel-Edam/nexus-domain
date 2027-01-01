@@ -1,0 +1,16 @@
+# Freebuff Desktop metadata
+.freebuff/
+
+# Build outputs
+sea-build/
+Updates Site/
+
+# Recovered user data (backup; keep out of the repo)
+Recovered data */
+
+# Temporary scripts
+*.py
+
+# OS files
+Thumbs.db
+.DS_Store
